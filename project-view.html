@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { 
+            font-family: 'Consolas', 'Monaco', monospace; 
+            background: linear-gradient(135deg, #1e1e1e 0%, #252526 100%); 
+            color: #d4d4d4; 
+            padding: 40px; 
+            min-height: 100vh;
+        }
+        h1 { 
+            color: #569cd6; 
+            font-size: 28px;
+            margin-bottom: 30px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .folder, .file { 
+            background: #2d2d2d; 
+            padding: 18px 25px; 
+            margin: 10px 0; 
+            border-radius: 8px; 
+        }
+        .folder { border-left: 4px solid #dcdcaa; }
+        .file { border-left: 4px solid #4ec9b0; }
+        .icon { margin-right: 15px; font-size: 18px; }
+        .path { color: #ce9178; font-size: 16px; }
+        .size { color: #6a9955; font-size: 13px; margin-left: 15px; }
+        .stats {
+            background: #0e639c;
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 30px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📁 VSCode 项目: gomoku-game</h1>
+        
+        <div class="folder">📂 gomoku-game/</div>
+        <div class="file"><span class="icon">📄</span><span class="path">index.html</span><span class="size">5.8KB - 主页面</span></div>
+        <div class="file"><span class="icon">📄</span><span class="path">README.md</span><span class="size">项目文档</span></div>
+        <div class="file"><span class="icon">📄</span><span class="path">start.sh</span><span class="size">启动脚本</span></div>
+        
+        <div class="folder">📂 css/</div>
+        <div class="file"><span class="icon">📄</span><span class="path">css/style.css</span><span class="size">10.9KB - 样式文件</span></div>
+        
+        <div class="folder">📂 js/</div>
+        <div class="file"><span class="icon">📄</span><span class="path">js/game.js</span><span class="size">12.3KB - 游戏逻辑</span></div>
+        
+        <div class="folder">📂 .vscode/</div>
+        <div class="file"><span class="icon">📄</span><span class="path">.vscode/settings.json</span><span class="size">VSCode配置</span></div>
+        
+        <div class="folder">📂 images/</div>
+        <div class="file"><span class="icon">📄</span><span class="path">images/</span><span class="size">图片目录</span></div>
+        
+        <div class="stats">
+            ✅ 项目包含: 6个文件 | 总大小: ~30KB | 代码行数: ~600行
+        </div>
+    </div>
+</body>
+</html>

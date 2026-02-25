@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>五子棋游戏 - Gomoku</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-chess-board"></i> 五子棋游戏</h1>
+            <p class="subtitle">传统策略游戏 - 先连成五子者获胜</p>
+        </header>
+
+        <main class="game-area">
+            <div class="game-info">
+                <div class="player-info">
+                    <div class="player black-player active">
+                        <div class="player-icon">
+                            <i class="fas fa-circle"></i>
+                        </div>
+                        <div class="player-details">
+                            <h3>黑棋玩家</h3>
+                            <p class="player-status">当前回合</p>
+                        </div>
+                    </div>
+                    
+                    <div class="player white-player">
+                        <div class="player-icon">
+                            <i class="far fa-circle"></i>
+                        </div>
+                        <div class="player-details">
+                            <h3>白棋玩家</h3>
+                            <p class="player-status">等待中</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="game-stats">
+                    <div class="stat">
+                        <i class="fas fa-history"></i>
+                        <span>步数: <span id="move-count">0</span></span>
+                    </div>
+                    <div class="stat">
+                        <i class="fas fa-clock"></i>
+                        <span>时间: <span id="game-time">00:00</span></span>
+                    </div>
+                    <div class="stat">
+                        <i class="fas fa-trophy"></i>
+                        <span>状态: <span id="game-status">游戏中</span></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="game-board-container">
+                <div class="board-header">
+                    <h2><i class="fas fa-border-all"></i> 游戏棋盘 (15×15)</h2>
+                    <div class="board-controls">
+                        <button id="restart-btn" class="btn btn-primary">
+                            <i class="fas fa-redo"></i> 重新开始
+                        </button>
+                        <button id="hint-btn" class="btn btn-secondary">
+                            <i class="fas fa-lightbulb"></i> 提示
+                        </button>
+                        <button id="undo-btn" class="btn btn-secondary">
+                            <i class="fas fa-undo"></i> 悔棋
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="game-board" id="game-board">
+                    <!-- 棋盘将通过JavaScript动态生成 -->
+                </div>
+                
+                <div class="board-footer">
+                    <div class="rules">
+                        <h4><i class="fas fa-book"></i> 游戏规则:</h4>
+                        <ul>
+                            <li>黑棋先行，双方轮流落子</li>
+                            <li>先在横、竖、斜任意方向连成五子者获胜</li>
+                            <li>棋盘大小为15×15格</li>
+                            <li>点击棋盘交叉点放置棋子</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="game-history">
+                <h3><i class="fas fa-list-ol"></i> 落子记录</h3>
+                <div class="history-list" id="history-list">
+                    <div class="history-empty">
+                        <i class="fas fa-chess"></i>
+                        <p>游戏开始，请黑棋先行</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>使用 <i class="fas fa-heart"></i> 制作的五子棋游戏 | 基于VSCode开发</p>
+            <p class="tech-stack">
+                <span class="tech">HTML5</span>
+                <span class="tech">CSS3</span>
+                <span class="tech">JavaScript</span>
+                <span class="tech">Font Awesome</span>
+            </p>
+        </footer>
+    </div>
+
+    <div class="modal" id="win-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-trophy"></i> 游戏结束!</h2>
+                <button class="close-btn" id="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="winner-info" id="winner-info">
+                    <!-- 获胜者信息将通过JavaScript动态生成 -->
+                </div>
+                <div class="modal-actions">
+                    <button id="play-again-btn" class="btn btn-primary">
+                        <i class="fas fa-play"></i> 再玩一次
+                    </button>
+                    <button id="close-win-btn" class="btn btn-secondary">
+                        <i class="fas fa-times"></i> 关闭
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/game.js"></script>
+</body>
+</html>
